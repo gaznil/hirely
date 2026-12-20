@@ -1,0 +1,11 @@
+{
+ "at": "2026-12-20T01:20:00Z",
+ "jobs": [
+  {"company": "Example Studio", "role": "Content Creator", "city": "Remote", "score": 91, "url": "https://example.com/jobs/content-creator", "apply": "email", "pay": "$2–3K"},
+  {"company": "Sample Media", "role": "Video Presenter", "city": "Dubai", "score": 87, "url": "https://example.com/jobs/video-presenter", "apply": "site", "pay": ""},
+  {"company": "Demo Labs", "role": "SEO Executive", "city": "Pune", "score": 84, "url": "https://example.com/jobs/seo-executive", "apply": "indeed", "pay": "₹40–55K"},
+  {"company": "Acme Brands", "role": "Social Media Exec", "city": "Remote", "score": 80, "url": "https://example.com/jobs/social-media", "apply": "indeed", "pay": "$1.5K"},
+  {"company": "Test & Co", "role": "AI Video Editor", "city": "London", "score": 76, "url": "https://example.com/jobs/ai-video-editor", "apply": "email", "pay": "£2.4K"}
+ ],
+ "replies": ["Example Studio: wants your portfolio"]
+}

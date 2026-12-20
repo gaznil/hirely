@@ -1,0 +1,14 @@
+# Your filled-in prompts and personal files: keep them out of git
+my-*
+*.local.md
+*.local.txt
+cv*.pdf
+CV*.pdf
+resume*.pdf
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/

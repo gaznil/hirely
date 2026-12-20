@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hirely · Matching jobs</title>
+<meta name="claude:search" content="Hirely: a premium dark job-search dashboard in a plum and silver style. It shows today's top 5 job matches from your CV as cards and every other match in a sortable, filterable table with match scores, pay and how to apply, plus replies from employers and a health report from the morning run. You tick email jobs and send them to Claude to prepare applications; Indeed and company-site jobs open their posts. Like a job tracker or application inbox app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Optional banner: put a banner.jpg beside this file and add  url(banner.jpg) right center/cover no-repeat,  in front of the gradient in .hero background below. */
+:root{color-scheme:dark;--bg:#15121f;--card:#2a1c29;--plum:#3a2333;--ink:#1e1218;--line:rgba(255,246,230,.12);--cream:#f3ddb0;--white:#fff6e6;--muted:rgba(243,221,176,.75);--silver:#c9cbd0;--teal:#7fd6cf;--r:18px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#24305a 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,#3a2333 0,transparent 55%),var(--bg);background-attachment:fixed;color:var(--white);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input{font:inherit;color:inherit}
+main{max-width:1240px;margin:0 auto;padding:16px 16px 150px}
+.hero{position:relative;border-radius:22px;overflow:hidden;border:3px solid var(--white);box-shadow:0 0 0 3px var(--ink),0 20px 50px rgba(0,0,0,.35);background:linear-gradient(120deg,#3a2333 0%,#1d2346 55%,#2d6e6b 100%);min-height:170px;display:flex;align-items:flex-end}
+.hero div{padding:20px 22px;background:linear-gradient(90deg,rgba(21,18,31,.92) 0,rgba(21,18,31,.55) 55%,transparent 80%);width:100%}
+.brand{margin:0 0 4px;font-size:13px;font-weight:900;letter-spacing:.18em;color:var(--silver)}
+h1{font-size:40px;line-height:1.05;font-weight:900;margin:0}
+.sub{color:var(--cream);font-weight:800;margin:6px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-2px);border-color:rgba(255,246,230,.3)}
+.tile b{display:block;font-size:30px;font-weight:900;line-height:1.15}
+.tile span{color:var(--muted);font-weight:800;font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 12px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s,color .2s;min-height:40px}
+.chip:hover{border-color:rgba(255,246,230,.35)}
+.chip[aria-pressed=true]{background:var(--white);color:var(--ink);border-color:var(--white)}
+.search{flex:1 1 220px;max-width:340px;margin-inline-start:auto;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:9px 16px;font-size:16px;font-weight:700;outline:none;transition:border-color .2s}
+.search:focus{border-color:var(--teal)}
+h2{font-size:18px;font-weight:900;margin:26px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 small{color:var(--muted);font-size:14px;font-weight:800}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card{position:relative;background:var(--plum);border:3px solid var(--white);box-shadow:0 0 0 3px var(--ink);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;transition:transform .2s,box-shadow .2s;animation:in .35s ease both}
+.card:hover{transform:translateY(-3px);box-shadow:0 0 0 3px var(--ink),0 14px 30px rgba(0,0,0,.35)}
+.card.on{outline:3px solid var(--teal);outline-offset:3px}
+.score{grid-row:span 3;width:54px;height:54px;border-radius:16px;background:var(--silver);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:20px}
+.role{font-weight:900;font-size:17px;line-height:1.25}
+.meta{color:var(--cream);font-weight:700;font-size:14px}
+.act{grid-column:1/-1;display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--white);background:transparent;font-weight:900;font-size:14px;cursor:pointer;transition:background .2s,color .2s,transform .1s;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--white)}
+.btn:hover{background:rgba(255,246,230,.1)}
+.btn:active{transform:scale(.97)}
+.btn.on{background:var(--white);color:var(--ink)}
+.btn.solid{background:var(--white);color:var(--ink)}
+.btn.solid:hover{background:#fff}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.list .card{border-width:2px;box-shadow:none;background:var(--card)}
+table{width:100%;border-collapse:collapse;display:none}
+th{text-align:start;font-size:13px;font-weight:900;color:var(--muted);padding:14px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+th button:focus-visible{outline:3px solid var(--teal);border-radius:4px}
+th button i{font-style:normal;opacity:.35;transition:opacity .2s}
+th button[aria-sort] i{opacity:1}
+td{padding:12px;border-bottom:1px solid var(--line);font-weight:700;vertical-align:middle;transition:background .2s}
+tbody tr{animation:in .3s ease both;cursor:default}
+tbody tr:hover td{background:rgba(255,246,230,.04)}
+tbody tr.on td{background:rgba(127,214,207,.08)}
+td.s span{display:inline-grid;place-items:center;min-width:44px;height:32px;border-radius:10px;background:var(--silver);color:var(--ink);font-weight:900}
+td.r{font-weight:900}
+td .btn{flex:none;min-height:36px;padding:0 12px;font-size:13px;display:inline-flex}
+.tick{width:24px;height:24px;accent-color:var(--teal);cursor:pointer}
+.tag{display:inline-block;font-size:12px;font-weight:900;color:var(--silver);border:1.5px solid rgba(201,203,208,.5);border-radius:8px;padding:2px 8px}
+.top{color:var(--teal);font-size:12px;font-weight:900;margin-inline-start:6px}
+.reply{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:700}
+.reply:last-child{border-bottom:0}
+.health{background:transparent;border-style:dashed}
+.hl{margin:0;padding:12px 16px;display:flex;gap:10px;align-items:baseline;color:var(--muted);font-weight:700;font-size:14px;border-bottom:1px solid var(--line)}
+.hl:last-child{border-bottom:0}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--muted);transform:translateY(-1px)}
+.dot.ok{background:var(--teal)}.dot.warn{background:var(--cream)}
+.stale{margin:12px 0 0;padding:12px 16px;border-radius:14px;border:2px solid var(--cream);color:var(--cream);font-weight:800;font-size:14px}
+.ask{margin:6px 0 0;background:var(--card);border:2px solid var(--teal);border-radius:var(--r);padding:14px 16px;animation:in .3s ease both}
+.askhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px}
+.askhead span{color:var(--muted);font-weight:700;font-size:13px}
+#askText{width:100%;resize:vertical;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:700 14px/1.5 Nunito,system-ui,sans-serif;color:var(--white)}
+@media(max-width:600px){.dock{flex-wrap:wrap;padding:10px}.dock p{flex-basis:100%}.dock .btn{flex:1;padding:0 8px}}
+.empty{padding:22px 16px;color:var(--muted);font-weight:800;text-align:center}
+.skel{height:120px;border-radius:var(--r);background:linear-gradient(90deg,var(--card) 0,#352636 50%,var(--card) 100%);background-size:200% 100%;animation:sh 1.2s linear infinite}
+.dock{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);width:min(720px,calc(100% - 24px));background:rgba(30,18,24,.94);backdrop-filter:blur(10px);border:2px solid var(--white);border-radius:20px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:5}
+.dock.show{transform:translate(-50%,0)}
+.dock p{margin:0;flex:1;font-weight:900}
+.dock p small{display:block;color:var(--muted);font-weight:700;font-size:13px}
+.dock .btn{flex:none;padding:0 18px}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-150%);background:var(--white);color:var(--ink);font-weight:900;border-radius:14px;padding:12px 18px;box-shadow:0 14px 40px rgba(0,0,0,.4);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:6;max-width:calc(100% - 24px)}
+.toast.show{transform:translate(-50%,0)}
+.help{color:var(--muted);font-weight:700;font-size:14px;margin:10px 2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+dialog{border:3px solid var(--white);border-radius:20px;background:var(--plum);color:var(--white);max-width:380px;width:calc(100% - 32px);padding:22px;box-shadow:0 0 0 3px var(--ink),0 30px 60px rgba(0,0,0,.5)}
+dialog[open]{animation:pop .25s ease}
+dialog::backdrop{background:rgba(10,8,16,.65);backdrop-filter:blur(3px)}
+dialog h3{margin:0 0 8px;font-size:21px;font-weight:900}
+dialog p{margin:0 0 18px;color:var(--cream);font-weight:700}
+dialog .act{margin:0}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes sh{to{background-position:-200% 0}}
+@media(min-width:900px){
+  main{padding:24px 28px 160px}
+  .hero{min-height:220px}.hero div{padding:28px 32px}h1{font-size:48px}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .tile b{font-size:36px}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  table{display:table}.list{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-label="Hirely"><div><p class="brand">HIRELY</p><h1>Matching jobs</h1><p class="sub" id="sub">Today's best matches from your CV</p></div></section>
+  <div class="tiles" id="tiles"><div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div></div>
+
+  <h2>Top 5 for you <small id="topN"></small></h2>
+  <div class="cards" id="top"><div class="skel"></div><div class="skel"></div></div>
+
+  <h2>All matches <small id="allN"></small></h2>
+  <div class="bar" role="toolbar" aria-label="Filter jobs">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-f="email" aria-pressed="false">By email</button>
+    <button class="chip" type="button" data-f="indeed" aria-pressed="false">On Indeed</button>
+    <button class="chip" type="button" data-f="site" aria-pressed="false">Company site</button>
+    <input class="search" id="q" type="search" placeholder="Search role, company or city" aria-label="Search jobs">
+  </div>
+  <div class="panel">
+    <table><thead><tr><th>Pick</th><th><button type="button" data-sort="score">Score <i>↓</i></button></th><th><button type="button" data-sort="role">Role <i>↕</i></button></th><th><button type="button" data-sort="company">Company <i>↕</i></button></th><th><button type="button" data-sort="city">City <i>↕</i></button></th><th><button type="button" data-sort="pay">Pay a month <i>↕</i></button></th><th><button type="button" data-sort="apply">Apply <i>↕</i></button></th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="list cards" id="list" style="padding:12px"></div>
+  </div>
+  <p class="help">Email jobs: tick them, then send or copy the request, and Claude prepares each application for you to check before it goes. Indeed and company-site jobs open their post.</p>
+  <section class="ask" id="ask" hidden aria-label="Your request to Claude">
+    <div class="askhead"><b>Your request</b><span>Paste this into Claude, or just tell Claude in the chat</span></div>
+    <textarea id="askText" readonly rows="4" aria-label="Request text to copy"></textarea>
+  </section>
+
+  <h2>Replies from your mail <small id="repN"></small></h2>
+  <div class="panel" id="replies"><p class="empty">No replies yet</p></div>
+
+  <h2>Run health</h2>
+  <div class="panel health" id="health"><p class="hl"><i class="dot"></i>Checking today's run</p></div>
+</main>
+
+<div class="dock" id="dock" aria-live="polite">
+  <p id="dockT">0 selected<small>Email jobs only</small></p>
+  <button class="btn" id="clear" type="button">Clear</button>
+  <button class="btn" id="allMail" type="button">Select all email</button>
+  <button class="btn" id="copy" type="button">Copy request</button>
+  <button class="btn solid" id="send" type="button" hidden>Send</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="pop"><h3 id="popT">Apply on Indeed</h3><p id="popP"></p>
+  <div class="act"><a class="btn solid" id="popGo" href="#" target="_blank" rel="noopener">Open post ↗</a><button class="btn" id="popNo" type="button">Not now</button></div></dialog>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const via = a => (a === "email" ? "By email" : a === "indeed" ? "On Indeed" : "Company site");
+  const key = j => (j.url || "") + "|" + j.company + "|" + j.role;
+  let jobs = [], topN = 0, picked = new Set(), filter = "all", q = "", sortBy = "score", up = false, canSend = false, room = null;
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => ({ picked: [...picked].map(i => jobs[i] && key(jobs[i])).filter(Boolean), filter, q, sortBy, up }));
+  let saved = null;
+  const toast = t => { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("show"), 3200); };
+  const mailIdx = () => jobs.map((j, i) => (j.apply === "email" ? i : -1)).filter(i => i >= 0);
+  const action = (j, i) => j.apply === "email"
+    ? `<button class="btn${picked.has(i) ? " on" : ""}" type="button" data-pick="${i}" aria-pressed="${picked.has(i)}">${picked.has(i) ? "✓ Selected" : "Select"}</button>`
+    : `<button class="btn" type="button" data-open="${i}">${j.apply === "indeed" ? "Apply on Indeed" : "Apply on site"} ↗</button>`;
+  const card = (j, i, delay) => `<article class="card${picked.has(i) ? " on" : ""}" style="animation-delay:${delay}ms">
+      <div class="score" aria-label="Match score ${esc(j.score)}">${esc(j.score)}</div>
+      <div class="role">${esc(j.role)}${i < topN ? "" : ""}</div>
+      <div class="meta">${esc(j.company)}${j.city ? " · " + esc(j.city) : ""}</div>
+      <div class="meta">${j.pay ? esc(j.pay) + " a month · " : ""}<span class="tag">${via(j.apply)}</span></div>
+      <div class="act">${action(j, i)}</div></article>`;
+  const shown = () => jobs.map((j, i) => i).filter(i => {
+    const j = jobs[i]; if (filter !== "all" && j.apply !== filter) return false;
+    return !q || (j.role + " " + j.company + " " + j.city).toLowerCase().includes(q);
+  }).sort((x, y) => { const a = jobs[x][sortBy] ?? "", b = jobs[y][sortBy] ?? ""; const c = typeof a === "number" && typeof b === "number" ? a - b : String(a).localeCompare(String(b)); return up ? c : -c; });
+  const render = () => {
+    $("top").innerHTML = topN ? jobs.slice(0, topN).map((j, i) => card(j, i, i * 40)).join("") : `<div class="panel empty">No new matches today. The next list comes tomorrow morning.</div>`;
+    const idx = shown();
+    $("allN").textContent = idx.length + " of " + jobs.length;
+    $("rows").innerHTML = idx.length ? idx.map((i, n) => { const j = jobs[i]; return `<tr class="${picked.has(i) ? "on" : ""}" style="animation-delay:${Math.min(n, 12) * 25}ms">
+      <td>${j.apply === "email" ? `<input class="tick" type="checkbox" data-tick="${i}" ${picked.has(i) ? "checked" : ""} aria-label="Select ${esc(j.role)} at ${esc(j.company)}">` : ""}</td>
+      <td class="s"><span>${esc(j.score)}</span></td><td class="r">${esc(j.role)}${i < topN ? `<span class="top">TOP 5</span>` : ""}</td><td>${esc(j.company)}</td><td>${esc(j.city)}</td><td>${esc(j.pay || "–")}</td>
+      <td>${j.apply === "email" ? `<span class="tag">By email</span>` : `<button class="btn" type="button" data-open="${i}">${j.apply === "indeed" ? "Indeed" : "Site"} ↗</button>`}</td></tr>`; }).join("")
+      : `<tr><td colspan="7" class="empty">No jobs match this filter.</td></tr>`;
+    $("list").innerHTML = idx.length ? idx.map((i, n) => card(jobs[i], i, Math.min(n, 12) * 30)).join("") : `<p class="empty">No jobs match this filter.</p>`;
+    document.querySelectorAll("th button").forEach(b => { const on = b.dataset.sort === sortBy; b.toggleAttribute("aria-sort", on); if (on) b.setAttribute("aria-sort", up ? "ascending" : "descending"); b.querySelector("i").textContent = on ? (up ? "↑" : "↓") : "↕"; });
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.f === filter));
+    dock();
+  };
+  const request = () => {
+    const list = [...picked].map(i => jobs[i]).filter(Boolean);
+    if (!list.length) return "";
+    return "Draft job applications for these jobs, for me to review before anything is sent:\n" + list.map((j, n) => `${n + 1}. ${j.role} at ${j.company}${j.city ? " (" + j.city + ")" : ""}${/^https:\/\//.test(j.url) ? " " + j.url : ""}`).join("\n");
+  };
+  const dock = () => {
+    const n = picked.size;
+    const txt = request();
+    $("ask").hidden = !n; $("askText").value = txt; $("copy").disabled = !n;
+    $("dockT").innerHTML = `${n} selected<small>${canSend ? "Send, or copy the request" : "Copy the request and paste it into Claude"}</small>`;
+    $("send").textContent = "Send " + n; $("send").disabled = !n; $("clear").disabled = !n;
+    $("allMail").disabled = !mailIdx().length;
+    $("dock").classList.toggle("show", n > 0 || location.hash === "#all" || location.hash === "#one");
+  };
+  const flip = i => { picked.has(i) ? picked.delete(i) : picked.add(i); render(); };
+  document.addEventListener("click", e => {
+    const t = e.target.closest?.("[data-pick],[data-open],[data-sort],[data-f]"); if (!t) return;
+    if (t.dataset.pick) flip(+t.dataset.pick);
+    else if (t.dataset.open) { const j = jobs[+t.dataset.open], ind = j.apply === "indeed";
+      $("popT").textContent = ind ? "Apply on Indeed" : "Apply on their site";
+      $("popP").textContent = j.role + " at " + j.company + " takes applications on " + (ind ? "Indeed" : "the company's own site") + ". Open the post there to apply.";
+      $("popGo").href = /^https:\/\//.test(j.url) ? j.url : "#"; $("pop").showModal(); }
+    else if (t.dataset.sort) { const k = t.dataset.sort; if (sortBy === k) up = !up; else { sortBy = k; up = k !== "score"; } render(); }
+    else if (t.dataset.f) { filter = t.dataset.f; render(); }
+  });
+  document.addEventListener("change", e => { const t = e.target.closest?.("[data-tick]"); if (t) flip(+t.dataset.tick); });
+  $("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+  $("popNo").onclick = () => $("pop").close();
+  $("popGo").onclick = () => setTimeout(() => $("pop").close(), 300);
+  $("copy").onclick = () => {
+    const txt = request(); if (!txt) return;
+    const box = $("askText");
+    const fallback = () => { box.focus(); box.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} toast(ok ? "Copied. Paste it into Claude." : "Select the request below and copy it."); };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => toast("Copied. Paste it into Claude."), fallback); else fallback();
+  };
+  $("clear").onclick = () => { picked.clear(); render(); };
+  $("allMail").onclick = () => { mailIdx().forEach(i => picked.add(i)); render(); toast(picked.size + " email jobs selected"); };
+  const draw = d => {
+    const ok = j => j && j.company;
+    const top = (Array.isArray(d?.jobs) ? d.jobs : []).filter(ok), seen = new Set(top.map(key));
+    const rest = (Array.isArray(d?.all) ? d.all : []).filter(ok).filter(j => !seen.has(key(j)) && seen.add(key(j)));
+    jobs = top.concat(rest); topN = top.length;
+    const reps = (Array.isArray(d?.replies) ? d.replies : []).filter(r => typeof r === "string" && r.trim());
+    const at = Date.parse(d?.at);
+    if (!isNaN(at)) $("sub").textContent = jobs.length + " matches from your CV · " + new Date(at).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" });
+    const nMail = jobs.filter(j => j.apply === "email").length, nInd = jobs.filter(j => j.apply === "indeed").length;
+    const tile = (v, l) => `<div class="tile"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+    $("tiles").innerHTML = tile(jobs.length, "Jobs found today") + tile(top[0] ? top[0].score : "–", "Top match score") + tile(nMail + " · " + nInd, "By email · on Indeed") + tile(reps.length || "0", reps.length ? "Replies in your mail" : "No replies yet");
+    $("topN").textContent = topN ? topN + " best matches" : "";
+    $("repN").textContent = reps.length ? reps.length : "";
+    // The morning self-check writes "health": { status, sources, checked, dropped, fixed, issues }. An older top-level "issues" list still works.
+    const h = d?.health && typeof d.health === "object" ? d.health : {};
+    const txt = a => (Array.isArray(a) ? a : []).filter(s => typeof s === "string" && s.trim());
+    const srcs = h.sources && typeof h.sources === "object" ? h.sources : {};
+    const failed = Object.keys(srcs).filter(k => srcs[k] === "failed");
+    const issues = txt(h.issues).concat(txt(d?.issues), failed.length ? ["Failed today: " + failed.join(", ")] : []).slice(0, 6);
+    const fixed = txt(h.fixed).slice(0, 4);
+    const checked = Number.isFinite(h.checked) ? h.checked : null, dropped = Number.isFinite(h.dropped) ? h.dropped : 0;
+    const old = !isNaN(at) && Date.now() - at > 30 * 3600e3;
+    const lines = [];
+    if (old) lines.push(`<p class="hl"><i class="dot warn"></i>This list is from ${esc(new Date(at).toLocaleDateString(undefined, { day: "numeric", month: "short" }))}. Today's run hasn't updated it yet.</p>`);
+    if (isNaN(at)) lines.push(`<p class="hl"><i class="dot warn"></i>The run time is missing from today's data.</p>`);
+    issues.forEach(s => lines.push(`<p class="hl"><i class="dot warn"></i>${esc(s)}</p>`));
+    const when = isNaN(at) ? "" : " · updated " + esc(new Date(at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }));
+    if (!lines.length) lines.push(h.status === "ok" ? `<p class="hl"><i class="dot ok"></i>All checks passed${checked !== null ? " · " + esc(checked) + " links checked" : ""}${when}</p>`
+      : h.status ? `<p class="hl"><i class="dot warn"></i>Today's run reported a problem${h.status === "fail" ? ": no job source worked" : ""}${when}</p>`
+      : `<p class="hl"><i class="dot"></i>No self-check report yet. It appears after the first morning run${when}.</p>`);
+    if (dropped) lines.push(`<p class="hl"><i class="dot ok"></i>Removed ${esc(dropped)} closed or broken ${dropped === 1 ? "job" : "jobs"}</p>`);
+    fixed.forEach(s => lines.push(`<p class="hl"><i class="dot ok"></i>Fixed: ${esc(s)}</p>`));
+    $("health").innerHTML = lines.join("");
+    document.querySelector(".stale")?.remove();
+    if (old) $("tiles").insertAdjacentHTML("beforebegin", `<p class="stale">Showing the list from ${esc(new Date(at).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" }))}. Some of these jobs may have closed.</p>`);
+    $("replies").innerHTML = reps.length ? reps.map(r => `<div class="reply">${esc(r)}</div>`).join("") : `<p class="empty">No replies yet</p>`;
+    if (saved) { const keys = new Set(saved.picked || []); jobs.forEach((j, i) => keys.has(key(j)) && picked.add(i)); filter = saved.filter || filter; q = saved.q || ""; $("q").value = q; sortBy = saved.sortBy || sortBy; up = !!saved.up; }
+    else if (location.hash === "#all") mailIdx().forEach(i => picked.add(i));
+    render();
+  };
+  const start = s => { saved = s && s.picked ? s : null;
+    fetch("data.json", { cache: "no-store" }).then(r => r.json()).then(draw).catch(() => { $("top").innerHTML = `<div class="panel empty">Today's list could not load. Open it again in a moment.</div>`; $("health").innerHTML = `<p class="hl"><i class="dot warn"></i>The job list file could not be read.</p>`; }); };
+  hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+  (window.claude?.use ? window.claude.use("room") : Promise.reject(new Error("outside Claude"))).then(async r => {
+    room = r;
+    const can = await room?.canSendToClaudeSession?.().catch(() => "off");
+    canSend = can === "available"; $("send").hidden = !canSend; dock();
+    const deliver = "userActivation" in MessageEvent.prototype ? "send" : "stage";
+    $("send").onclick = () => {
+      const chosen = [...picked].map(i => jobs[i]).filter(Boolean).map(j => j.role + " at " + j.company);
+      if (!chosen.length) return;
+      room.sendToClaudeSession({ request: request() }, { deliver })
+        .then(() => toast("Sent to Claude. Check your chat."))
+        .catch(() => toast("This may not have reached Claude. Tell Claude in the chat which jobs to send."));
+    };
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

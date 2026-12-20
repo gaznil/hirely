@@ -1,0 +1,6 @@
+Find today's best job matches for {{YOUR_NAME}}, in English. Profile: {{YOUR_PROFILE}}. Roles: {{ROLES}}. Places: {{PLACES}}.
+Sources: Indeed search_jobs for these roles in each place ({{INDEED_SEARCHES}}); get_job_details for each candidate. Firecrawl jobs_search once (posted_within_days 14, max_credits 30), rotating the place by weekday.
+Keep posts from the last 14 days, still open, asking {{MAX_YEARS}} years of experience or less, company matching the listing, no fee, deposit or WhatsApp-only apply, no placement agency. {{EXTRA_RULES}}
+Score /100: role 35, skills 25, experience 15, place 15, freshness 10. Top 5, highest first. company: short name, 14 characters at most. role: 17 characters at most. city: 1 word. url: the posting's own link. pay: monthly pay as the post states, short, "" if none. apply: email if the post asks for a CV by email, indeed if you apply on Indeed, site for a company career page.
+replies: search Gmail (newer_than:14d) for real employer replies to applications, not newsletters or receipts. Each is one text: "Company: what they said in 6 words". None found: replies is []. Never send or change mail.
+If nothing fits, jobs is empty.

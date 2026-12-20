@@ -1,0 +1,37 @@
+{
+ "harness": "1.1",
+ "name": "JOBS FOR YOU",
+ "prompt": "Hirely, JOBS FOR YOU: a Home Screen widget with today's top job matches from my CV. Every morning a scheduled task finds jobs that match my CV and writes the top 5 with company, short role, city, pay and a match score out of 100. Each job shows how to apply (BY EMAIL, ON INDEED or ON SITE), and tapping a job opens its post. Shows how many employer replies reached my Gmail, with the latest replies in the larger sizes. Two keys, APPLY ONE and APPLY ALL, open my Hirely dashboard in Claude, where I pick jobs and send the applications myself. Dark plum panels with thick ink edges and silver score chips, bold uppercase cream and white labels. No gold.",
+ "look": {
+  "level": 5,
+  "style": "Comic Page Jobs",
+  "idea": "Today's top job matches with their scores",
+  "hero": "Silver score chips leading each job row",
+  "archetype": "color-coded list",
+  "palette": "plum, ink, cream, white, silver",
+  "type": "default, heavy uppercase labels"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "feed": true,
+ "updates": [
+  {
+   "kind": "routine",
+   "origin": "asked",
+   "words": "every morning at 7",
+   "cron": "CRON_TZ={{TIMEZONE}} 46 6 * * *",
+   "when": "every morning at about 7",
+   "reads": [
+    "Indeed",
+    "Firecrawl",
+    "Gmail"
+   ],
+   "most": {
+    "jobs": 5,
+    "replies": 5
+   }
+  }
+ ]
+}
