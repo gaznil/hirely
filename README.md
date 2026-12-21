@@ -10,6 +10,8 @@ Hirely is a small setup for Claude, not an app you install. It is three pieces t
 
 Nothing is sent or applied for automatically. Claude finds, scores and drafts. You decide and press Send.
 
+**No widget? It still works.** The widget needs the Claude app on an iPhone or iPad with iOS 26.4 or later. On any other phone or computer, Hirely runs exactly the same every morning, and your top 5 show at the top of the dashboard page instead.
+
 ---
 
 ## What you see
@@ -55,6 +57,12 @@ Nothing is sent or applied for automatically. Claude finds, scores and drafts. Y
 | Your CV | Claude turns it into a short profile. Your CV never goes into this repo. |
 
 Connect the connectors in Claude under **Settings → Connectors** before you start. Each one asks you to sign in once.
+
+---
+
+## Quick setup: one prompt
+
+Don't want to do the steps below one by one? Open a new Claude chat (in the Claude app on your iPhone or iPad if you want the widget), attach your CV, and paste the prompt in [`prompts/one-prompt-setup.md`](prompts/one-prompt-setup.md). Claude checks your connectors, writes your profile, asks you a few questions one at a time, and builds the dashboard, the widget (if your phone can show it) and the daily task. If your phone can't show the widget, it builds everything else exactly the same.
 
 ---
 
@@ -185,6 +193,7 @@ hirely/
 ├── prompts/
 │   ├── 0-make-my-profile.md      CV → placeholder values
 │   ├── 1-build-dashboard.md      makes the dashboard page
+│   ├── one-prompt-setup.md       quick setup in one prompt
 │   ├── 2-build-widget.md         makes the iPhone widget + daily task
 │   ├── 3-upgrade-daily-task.md   switches the task to the full daily order
 │   ├── daily-task.md             the full daily order, with the self-check
@@ -218,6 +227,10 @@ hirely/
 | APPLY keys open the wrong page | `{{DASHBOARD_URL}}` was not replaced in the widget. Ask Claude in the widget chat to set it. |
 | No replies ever show | Check that you apply with the Gmail account connected to Claude. |
 | Too few jobs | Add more role titles or places, raise `{{MAX_YEARS}}`, or loosen `{{EXTRA_RULES}}`. |
+
+## Like it?
+
+If Hirely helped you, please star this repo. It helps other people find it, and you'll find it again when it gets updates.
 
 ## License
 
